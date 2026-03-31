@@ -975,6 +975,9 @@ int aie2_cmdlist_multi_execbuf(struct amdxdna_hwctx *hwctx,
 	u32 op;
 	u32 i;
 
+	if (!chann)
+		return -ENODEV;
+
 	if (!cmd_buf)
 		return -ENOMEM;
 
@@ -1058,6 +1061,9 @@ int aie2_cmdlist_single_execbuf(struct amdxdna_hwctx *hwctx,
 	u32 op = ERT_INVALID_CMD;
 	size_t size;
 	int ret;
+
+	if (!chann)
+		return -ENODEV;
 
 	if (!cmd_buf)
 		return -ENOMEM;

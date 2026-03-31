@@ -1379,6 +1379,9 @@ int aie2_cmdlist_multi_execbuf(struct amdxdna_ctx *ctx,
 	size_t size;
 	int ret;
 
+	if (!chann)
+		return -ENODEV;
+
 	payload = amdxdna_cmd_get_chained_payload(cmd_abo, &ccnt);
 	if (!payload)
 		return -EINVAL;
@@ -1450,6 +1453,9 @@ int aie2_cmdlist_single_execbuf(struct amdxdna_ctx *ctx,
 	u64 dev_addr;
 	size_t size;
 	int ret;
+
+	if (!chann)
+		return -ENODEV;
 
 	size = cmdbuf_abo->mem.size;
 	ret = aie2_cmdlist_fill_slot(cmd_buf, cmd_abo, &size, &op);
